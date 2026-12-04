@@ -354,3 +354,73 @@ Due avvertenze per chi lavora sul layer nativo:
 Dettagli tecnici, motivazione della scelta implementativa e note di
 manutenzione: [`docs/ios-webrtc-field-trials.md`](docs/ios-webrtc-field-trials.md)
 (in inglese).
+
+## Releases, tags and branches
+
+Rules for maintaining the SDK. They make sure an app always installs exactly
+the code it was tested with.
+
+### Branches
+
+| Branch | Contents |
+|---|---|
+| `main` | Latest finished and tested release of the general line (0.0.x). Default branch on GitHub. |
+| `staging` | General line under test. Fast-forwarded into `main` once tests pass. |
+| `self-managed` | Self-managed line (1.x), developed separately from the general line. |
+
+Work branches (features, fixes) are deleted after they are merged.
+
+### Releases
+
+- A release is **only** an annotated tag `vX.Y.Z`, matching the `version`
+  field in `package.json` at the tagged commit.
+- The two lines use different version numbers (general `0.0.x`,
+  self-managed `1.x`), so their tags never collide.
+- A published tag is never moved or deleted: apps rely on it as a fixed
+  reference.
+
+Procedure:
+
+```bash
+# 1. update "version" in package.json and commit
+# 2. create and publish the tag
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push origin vX.Y.Z
+```
+
+### Names to avoid
+
+- **No branch named like a version** (e.g. `v0.0.22`). A branch moves with
+  every commit, so an app that uses it can pick up untested code.
+- **Never the same name for a branch and a tag**: git and npm can't tell which
+  one is meant (`refname is ambiguous`).
+- **No branch `x` while a branch `x/...` exists** (or the other way round): git
+  can't create it.
+
+### Using the SDK in apps
+
+Apps always point at a tag, never a branch:
+
+```json
+"react-native-voip-sdk": "github:N4COM/react-native-voip-sdk#vX.Y.Z"
+```
+
+### Experiments that weren't merged
+
+A branch that won't be merged but should be kept becomes a tag
+`archive/<name>`, then the branch is deleted. To pick the work up again:
+
+```bash
+git switch -c <name> archive/<name>
+```
+
+### Historical tags
+
+- Tags without a `v` (`0.0.10` … `0.0.22`, `1.0.0`) stay for compatibility;
+  no new ones are created.
+- `v0.0.6` … `v0.1.6` used to be branches and were converted to tags on the
+  same commits. `0.0.10` and `0.0.17` point at different commits from
+  `v0.0.10` and `v0.0.17`.
+- `v1.0.1-svoolaz.1` is the tag Svoolaz uses for the self-managed line.
+- The `v1.0.1` branch is a temporary backup of `self-managed` and will be
+  deleted: don't use it.
