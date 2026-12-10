@@ -1,4 +1,4 @@
-import { CallServiceType } from "../callService";
+import { AudioRouteOption, CallServiceType } from "../callService";
 declare class NativePhone {
     private callService;
     private static instance;
@@ -43,7 +43,7 @@ declare class NativePhone {
     startInCallManager(): void;
     stopInCallManager(): void;
     setAudioRoute(route: string, uuid: string): Promise<void>;
-    getAudioRoutes(): Promise<void>;
+    getAudioRoutes(): Promise<AudioRouteOption[]>;
     startCall(callUUID: string, handle: string, name: string): void;
     endCall(callUUID: string): void;
     holdCall(callUUID: string, hold: boolean): void;

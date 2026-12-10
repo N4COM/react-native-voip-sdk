@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import RNCallKeep, { CONSTANTS } from "react-native-callkeep";
-import { CallServiceType } from "../callService";
+import { AudioRouteOption, CallServiceType } from "../callService";
 import uuid from 'react-native-uuid';
 import promptsInstance from "../../prompts";
 import AndroidCallBridge from "../AndroidNativeCallBridge";
@@ -411,8 +411,10 @@ class NativePhone{
         await RNCallKeep.setAudioRoute(uuid,route);
     }
 
-    async getAudioRoutes(){
-        const routes=await RNCallKeep.getAudioRoutes();
+    async getAudioRoutes():Promise<AudioRouteOption[]>{
+        // The callkeep fork's typings declare Promise<void>, but the native
+        // module resolves with the list of routes.
+        const routes=await RNCallKeep.getAudioRoutes() as unknown as AudioRouteOption[];
         return routes;
     }
 

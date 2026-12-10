@@ -30,6 +30,15 @@ import promptsInstance from "../../prompts";
 
 export type AudioRoute='PHONE'|'SPEAKER'|'HEADSET'|'BLUETOOTH'
 
+// One output the device can switch to, as react-native-callkeep's
+// getAudioRoutes() returns it. Not the same as AudioRoute, which is the
+// standardized route a call is currently on.
+export type AudioRouteOption={
+    name:string;
+    type:string;
+    selected?:boolean;
+}
+
 
 
 
@@ -1010,7 +1019,7 @@ class CallService extends EventEmitter{
         })
     }   
 
-    async getAudioRoutes(){
+    async getAudioRoutes():Promise<AudioRouteOption[]|undefined>{
         return await this.nativePhone?.getAudioRoutes()
     }
 

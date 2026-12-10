@@ -12,3 +12,16 @@ export type {
     SipOptions,
     VoipSdkConfig,
 } from "./types/config";
+export type {
+    Call,
+    PendingCall,
+    CallStatus,
+    AudioRoute,
+    AudioRouteOption,
+    SipStatus,
+    SipState,
+    SipFailReason,
+    CallError,
+    CallErrorCode,
+} from "./services/callService";
+export type { PromptsType, IncomingCallScreenPrompts } from "./prompts";

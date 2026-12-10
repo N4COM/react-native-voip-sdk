@@ -1,5 +1,5 @@
 import React from "react";
-import { Call, CallError, PendingCall, SipStatus } from "../../services/callService";
+import { AudioRouteOption, Call, CallError, PendingCall, SipStatus } from "../../services/callService";
 import { PromptsType } from "../../prompts";
 import { VoipSdkConfig } from "../../types/config";
 export type TransferType = 'blind' | 'attended';
@@ -17,7 +17,7 @@ interface CallServiceContext {
     blindTransferCall: (targetNumber: string) => void;
     sendDTMF: (tones: string) => void;
     setAudioRoute: (audioRoute: string) => Promise<void>;
-    getAudioRoutes: () => Promise<void>;
+    getAudioRoutes: () => Promise<AudioRouteOption[] | undefined>;
     callServiceSipInitFailed: boolean;
     sipStatus: SipStatus;
     addCallErrorListener: (listener: (error: CallError) => void) => () => void;

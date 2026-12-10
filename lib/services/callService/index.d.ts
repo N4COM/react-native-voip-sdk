@@ -10,6 +10,11 @@ export declare const CONNECTING = "connecting";
 export declare const RINGING = "ringing";
 export declare const ESTABLISHED = "established";
 export type AudioRoute = 'PHONE' | 'SPEAKER' | 'HEADSET' | 'BLUETOOTH';
+export type AudioRouteOption = {
+    name: string;
+    type: string;
+    selected?: boolean;
+};
 export interface Call {
     sessionId: string;
     callUUID: string;
@@ -130,7 +135,7 @@ declare class CallService extends EventEmitter {
     resetIncomingCallProps(): void;
     callCleanUp(): void;
     holdOtherCalls(sessionId?: string): void;
-    getAudioRoutes(): Promise<void>;
+    getAudioRoutes(): Promise<AudioRouteOption[] | undefined>;
     setAudioRoute(route: string): Promise<void>;
     updateCallInfo(callUUID: string, info: string): void;
 }

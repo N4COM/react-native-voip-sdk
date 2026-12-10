@@ -1,3 +1,4 @@
+import '../webrtcGlobals';
 import JsSIP from 'jssip';
 import { SipOptions } from '../types/config';
 

@@ -1,3 +1,4 @@
+import '../webrtcGlobals';
 import { SipOptions } from '../types/config';
 declare class SoftPhone {
     ownerID: any;
