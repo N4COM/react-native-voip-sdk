@@ -374,6 +374,7 @@ class CallService extends EventEmitter{
 
     onSipCallFailed(sessionEvent:any){
 
+       console.log('[voip-sdk] call failed', sessionEvent.originator, sessionEvent.cause);
        if (sessionEvent.originator === 'local') {
             const calls= this.callStore.getAllCalls()
             calls.forEach((call)=>{
@@ -400,6 +401,7 @@ class CallService extends EventEmitter{
 
     onSipCallEnded(sessionEvent:any){
 
+        console.log('[voip-sdk] call ended', sessionEvent.originator, sessionEvent.cause);
 
         if (sessionEvent.originator === 'local') {
 

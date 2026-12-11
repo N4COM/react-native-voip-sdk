@@ -6958,7 +6958,7 @@ jsonfile@^6.0.1:
   optionalDependencies:
     graceful-fs "^4.1.6"
 
-jssip@^3.13.0:
+jssip@~3.13.9:
   version "3.13.9"
   resolved "https://registry.yarnpkg.com/jssip/-/jssip-3.13.9.tgz#2c1e88020796c42276c85bb07a383fa2b3a42902"
   integrity sha512-tJ7pCFj5QCb2rnMpdApg1mSIJtSfHL2/+/XpOF3LbhDoI4SG+GmLCcxZuivZtgutYJM+PGFU14VtwmztBd2/gA==
