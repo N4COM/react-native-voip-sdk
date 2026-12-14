@@ -28,17 +28,17 @@
         "react": ">=18.2.0",
         "react-native": ">=0.60.0",
         "react-native-background-timer": "^2.4.1",
-        "react-native-callkeep": "https://github.com/N4COM/react-native-callkeep.git#v4.3.16-n4com.2",
-        "react-native-voip-push-notification": ">=3.3.2",
-        "react-native-webrtc": ">=124.0.0"
+        "react-native-callkeep": "https://github.com/N4COM/react-native-callkeep.git#v4.3.16-n4com.3",
+        "react-native-voip-push-notification": ">=3.3.2 <4.0.0",
+        "react-native-webrtc": ">=124.0.0 <125.0.0"
     },
     "dependencies": {
-        "@config-plugins/react-native-callkeep": "^9.0.0",
-        "@react-native-async-storage/async-storage": "^2.2.0",
-        "crypto-js": "^4.2.0",
-        "eventemitter3": "^5.0.1",
-        "jssip": "~3.13.9",
-        "react-native-uuid": "^2.0.3"
+        "@config-plugins/react-native-callkeep": "9.0.0",
+        "@react-native-async-storage/async-storage": "2.2.0",
+        "crypto-js": "4.2.0",
+        "eventemitter3": "5.0.4",
+        "jssip": "3.13.9",
+        "react-native-uuid": "2.0.4"
     },
     "devDependencies": {
         "@babel/core": "^7.25.2",
