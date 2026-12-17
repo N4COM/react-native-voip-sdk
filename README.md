@@ -19,7 +19,7 @@ and versions are organised.
 Add the SDK pinned to a release tag, never a branch:
 
 ```json
-"react-native-voip-sdk": "github:N4COM/react-native-voip-sdk#v1.0.2"
+"react-native-voip-sdk": "github:N4COM/react-native-voip-sdk#v1.0.3"
 ```
 
 Install the peer dependencies in the app:

@@ -96,7 +96,7 @@ const applyObjcPatch = (contents: string) => {
 
     [RNCallKeep reportNewIncomingCall: uuid
                                handle: handle
-                           handleType: @"generic"
+                           handleType: @"number"
                              hasVideo: videoVal
                   localizedCallerName: callerName
                       supportsHolding: YES
@@ -469,7 +469,7 @@ extension ${appDelegateClassName}: PKPushRegistryDelegate {
       selector,
       uuid as NSString,
       handle as NSString,
-      "generic" as NSString,
+      "number" as NSString,
       hasVideo,
       callerName as NSString,
       true,
