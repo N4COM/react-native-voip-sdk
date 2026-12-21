@@ -235,6 +235,7 @@ class NativePhone{
 
     onNativeCallEnd(callUUID:string){
         this.callService.endCallByUUID(callUUID);
+        this.callService.ringEnded(callUUID);
         this.callService.emitSdkEvent('onNativeCallEnd',{callUUID:callUUID});
     }
 
@@ -371,6 +372,7 @@ class NativePhone{
         if (this.androidCallBridge?.incomingCallScreenActive) {
             this.androidCallBridge?.dismissCall(callUUID);
         }
+        this.callService.ringEnded(callUUID);
 
         this.callService.emitSdkEvent('reportCallEnded',{callUUID, cause, originator});
     }

@@ -1,6 +1,7 @@
 import { createRunOncePlugin, withAndroidManifest, withEntitlementsPlist, withPodfile } from "@expo/config-plugins";
 import { ExpoConfig } from "@expo/config-types";
 import { withIosAppDelegate } from "./ios";
+import { withHeadlessJsTaskSupport } from "./android/headlessJsTaskSupport";
 import { getMainApplicationOrThrow } from "@expo/config-plugins/build/android/Manifest";
 import withCallkeep from '@config-plugins/react-native-callkeep/build/withCallkeep.js';
 
@@ -162,6 +163,7 @@ const withVoipPush = (config: ExpoConfig) => {
   config = withCallKeepFix(config);
   config = withAdditionalPermissions(config);
   config = withIncomingCallManifest(config);
+  config = withHeadlessJsTaskSupport(config);
   return config;
 };
 

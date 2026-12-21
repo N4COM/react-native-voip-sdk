@@ -109,6 +109,9 @@ export type CallError={
 
 const PENDING_INVITE_TIMEOUT_MS = 5000;
 const PENDING_SIP_WAKE_TIMEOUT_MS = 20000;
+// Longest a push's headless task is kept open while its call rings. Stays under
+// Firebase's 60 s headless task timeout so the task always finishes cleanly.
+const RING_WAIT_CAP_MS = 50000;
 
 const getNewUuid = () => uuid.v4().toString().toLowerCase();
 class CallService extends EventEmitter{
@@ -126,6 +129,9 @@ class CallService extends EventEmitter{
 
     private pendingOutgoingCall:PendingCall|undefined
     private pendingOutgoingCallTimeout:number|undefined
+
+    // Open push headless tasks by callUUID: calling the value lets the task finish.
+    private ringWaits:Map<string,()=>void>=new Map()
 
     private focusedCallUUID:string|undefined
 
@@ -610,8 +616,49 @@ class CallService extends EventEmitter{
 
     }
 
-    onIncomingFcmCall(callUUID:string,handle:string,name:string){
+    // Android push handler (headless task). The returned promise is the task's
+    // lifetime: see waitForRingToEnd.
+    onIncomingFcmCall(callUUID:string,handle:string,name:string):Promise<void>{
         this.nativePhone?.showIncomingCall(callUUID,handle,name)
+        return this.waitForRingToEnd(callUUID)
+    }
+
+    // React Native pauses JS timers while no React screen is in front and no
+    // headless task is running. Finishing the push task right away would stall
+    // SIP and the caller-name lookup until the user answers, so the task stays
+    // open until the app comes to the front, the call ends, or RING_WAIT_CAP_MS.
+    // The cap uses BackgroundTimer because JS timers may be paused.
+    waitForRingToEnd(callUUID:string):Promise<void>{
+        if (AppState.currentState==='active') {
+            return Promise.resolve()
+        }
+        // A second push for the same call replaces the earlier wait.
+        this.ringEnded(callUUID)
+        return new Promise<void>((resolve)=>{
+            let done=false
+            const finish=()=>{
+                if (done) {
+                    return
+                }
+                done=true
+                BackgroundTimer.clearTimeout(capTimeout)
+                appStateSubscription.remove()
+                if (this.ringWaits.get(callUUID)===finish) {
+                    this.ringWaits.delete(callUUID)
+                }
+                resolve()
+            }
+            const capTimeout=BackgroundTimer.setTimeout(finish,RING_WAIT_CAP_MS)
+            const appStateSubscription=AppState.addEventListener('change',(nextAppState)=>{
+                nextAppState==='active' && finish()
+            })
+            this.ringWaits.set(callUUID,finish)
+        })
+    }
+
+    // Called by the native phone layer whenever a call ends, for any reason.
+    ringEnded(callUUID:string){
+        this.ringWaits.get(callUUID)?.()
     }
 
     onSipLocalSessionCreated(){

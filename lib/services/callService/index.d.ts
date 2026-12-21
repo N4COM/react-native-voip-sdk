@@ -61,6 +61,7 @@ declare class CallService extends EventEmitter {
     private pendingCallTimeout;
     private pendingOutgoingCall;
     private pendingOutgoingCallTimeout;
+    private ringWaits;
     private focusedCallUUID;
     appState: AppStateStatus;
     private requestingMicPermission;
@@ -108,7 +109,9 @@ declare class CallService extends EventEmitter {
     onSipCallConfirmed(session: any): void;
     onSipCallAccepted(sessionEvent: any): void;
     onSipCallProgress(session: any): void;
-    onIncomingFcmCall(callUUID: string, handle: string, name: string): void;
+    onIncomingFcmCall(callUUID: string, handle: string, name: string): Promise<void>;
+    waitForRingToEnd(callUUID: string): Promise<void>;
+    ringEnded(callUUID: string): void;
     onSipLocalSessionCreated(): void;
     startedCall(handle: string, callUUID: string, name?: string): void;
     checkIfStringHandle(handle: string): boolean;

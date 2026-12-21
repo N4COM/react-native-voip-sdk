@@ -41,6 +41,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 var config_plugins_1 = require("@expo/config-plugins");
 var ios_1 = require("./ios");
+var headlessJsTaskSupport_1 = require("./android/headlessJsTaskSupport");
 var Manifest_1 = require("@expo/config-plugins/build/android/Manifest");
 var withCallkeep_js_1 = __importDefault(require("@config-plugins/react-native-callkeep/build/withCallkeep.js"));
 var pak = require("react-native-voip-push-notification/package.json");
@@ -191,6 +192,7 @@ var withVoipPush = function (config) {
     config = withCallKeepFix(config);
     config = withAdditionalPermissions(config);
     config = withIncomingCallManifest(config);
+    config = (0, headlessJsTaskSupport_1.withHeadlessJsTaskSupport)(config);
     return config;
 };
 exports.default = (0, config_plugins_1.createRunOncePlugin)(withVoipPush, pak.name, pak.version);

@@ -7,9 +7,8 @@ const remoteMessageHandler=async (remoteMessage: any) => {
     
     const {a:additionalData}=await JSON.parse(remoteMessage.data.custom);
 
-    callServiceInstance.onIncomingFcmCall(additionalData.uuid,additionalData.handle,additionalData.callerName);
-
-    return Promise.resolve();
+    // Resolves when the call no longer needs the headless task (see waitForRingToEnd).
+    return callServiceInstance.onIncomingFcmCall(additionalData.uuid,additionalData.handle,additionalData.callerName);
 
 };
 
