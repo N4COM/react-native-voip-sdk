@@ -19,7 +19,7 @@ and versions are organised.
 Add the SDK pinned to a release tag, never a branch:
 
 ```json
-"react-native-voip-sdk": "github:N4COM/react-native-voip-sdk#v1.0.4"
+"react-native-voip-sdk": "github:N4COM/react-native-voip-sdk#v1.0.5"
 ```
 
 Install the peer dependencies in the app:
@@ -27,7 +27,7 @@ Install the peer dependencies in the app:
 | Package | Version |
 |---|---|
 | `react-native-webrtc` | `>=124.0.0` |
-| `react-native-callkeep` | `github:N4COM/react-native-callkeep#v4.3.16-n4com.2` |
+| `react-native-callkeep` | `github:N4COM/react-native-callkeep#v4.3.16-n4com.4` |
 | `react-native-incoming-call` | `github:N4COM/react-native-incoming-call#v2.0.3-n4com.1` |
 | `react-native-voip-push-notification` | `>=3.3.2` |
 | `@react-native-firebase/app` | `>=21.7.1 <26.0.0` |
